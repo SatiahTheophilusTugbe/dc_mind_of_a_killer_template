@@ -31,6 +31,13 @@
 
   .grain { position: absolute; inset: 0; filter: url(#grainFilter); opacity: 0.22; pointer-events: none; }
 
+  /* ---- Shared: left-edge progress rail, full slide height ---- */
+  .progress-rail { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; z-index: 5; display: flex; flex-direction: column; gap: 6px; }
+  .progress-seg { flex: 1; background: rgba(255,255,255,0.12); }
+  .progress-seg.filled { background: #ffffff; }
+  .slide.system-failed .progress-seg { background: rgba(10,10,10,0.15); }
+  .slide.system-failed .progress-seg.filled { background: #0a0a0a; }
+
   /* ---- Shared: redacted-file badge (top-right, all 4 slides) ---- */
   .badge {
     position: absolute; top: 60px; right: 60px; z-index: 6;
@@ -143,6 +150,12 @@
       <div class="hero-duo2"></div>
       <div class="grain"></div>
       <div class="redact-stack"><div></div><div></div><div></div><div></div></div>
+      <div class="progress-rail">
+        <div class="progress-seg filled"></div>
+        <div class="progress-seg"></div>
+        <div class="progress-seg"></div>
+        <div class="progress-seg"></div>
+      </div>
       <div class="badge">
         <div class="badge-num">{{SUBJECT_NUMBER}}</div>
         <div class="badge-rbar"></div>
@@ -160,6 +173,12 @@
     <!-- SLIDE 2 -- THE PATTERN: behavioral profile fields -->
     <div class="slide {{S2_ACTIVE}}">
       <div class="grain"></div>
+      <div class="progress-rail">
+        <div class="progress-seg filled"></div>
+        <div class="progress-seg filled"></div>
+        <div class="progress-seg"></div>
+        <div class="progress-seg"></div>
+      </div>
       <div class="badge">
         <div class="badge-num">{{SUBJECT_NUMBER}}</div>
         <div class="badge-rbar"></div>
@@ -187,6 +206,12 @@
     <!-- SLIDE 3 -- THE CAPTURE: 4-way outcome title (plain text, n8n-chosen) + optional System Failed gold -->
     <div class="slide {{S3_ACTIVE}} {{SYSTEM_FAILED_CLASS}}">
       <div class="grain"></div>
+      <div class="progress-rail">
+        <div class="progress-seg filled"></div>
+        <div class="progress-seg filled"></div>
+        <div class="progress-seg filled"></div>
+        <div class="progress-seg"></div>
+      </div>
       <div class="badge">
         <div class="badge-num">{{SUBJECT_NUMBER}}</div>
         <div class="badge-rbar"></div>
@@ -205,6 +230,12 @@
     <!-- SLIDE 4 -- THE CLOSE -->
     <div class="slide {{S4_ACTIVE}}">
       <div class="grain"></div>
+      <div class="progress-rail">
+        <div class="progress-seg filled"></div>
+        <div class="progress-seg filled"></div>
+        <div class="progress-seg filled"></div>
+        <div class="progress-seg filled"></div>
+      </div>
       <div class="badge">
         <div class="badge-num">{{SUBJECT_NUMBER}}</div>
         <div class="badge-rbar"></div>
