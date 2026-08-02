@@ -50,14 +50,14 @@
   }
   .badge .badge-num { font-size: 22px; letter-spacing: 0.05em; color: var(--ink); font-weight: 700; }
   .badge .badge-rbar { width: 70px; height: 10px; background: #050308; border-top: 1px solid rgba(201,184,214,0.2); margin: 6px 0 6px auto; }
-  .badge .badge-status { font-size: 16px; letter-spacing: 0.12em; color: var(--violet-text); font-weight: 700; }
+  .badge .badge-status { font-size: 20px; letter-spacing: 0.1em; color: #ffffff; font-weight: 700; }
 
   /* ---- Shared: top-left pillar eyebrow, slides 1-3 only ---- */
   .pillar-eyebrow {
     position: absolute; top: 60px; left: 72px; z-index: 5;
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 20px; font-weight: 600; letter-spacing: 0.18em;
-    text-transform: uppercase; color: var(--violet-text);
+    font-size: 26px; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: #ffffff;
   }
 
   /* ---- Shared: bottom-right ghost slide-numbering, ~4% opacity ---- */
@@ -91,32 +91,49 @@
   .hero-photo {
     position: absolute; inset: -4% -10%;
     background-size: cover; background-position: center 30%;
-    filter: grayscale(1) contrast(1.3) brightness(0.8);
+    filter: grayscale(1) contrast(1.12) brightness(1);
   }
   .hero-duo {
     position: absolute; inset: 0;
-    background: linear-gradient(160deg, rgba(90,51,115,.65) 0%, rgba(51,31,66,.6) 45%, rgba(28,17,34,.9) 100%);
+    background: rgba(90,51,115,.08);
     mix-blend-mode: multiply;
   }
+  .hero-grain { opacity: 0.04; }
   .hero-duo2 {
     position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(90,51,115,.3) 0%, transparent 35%, rgba(51,31,66,.6) 68%, var(--violet-floor) 100%);
+    background: linear-gradient(180deg, transparent 0%, transparent 54%, rgba(51,31,66,.5) 72%, var(--violet-floor) 97%);
+  }
+  .hero-top-scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(8,5,13,.6) 0%, transparent 20%);
   }
   .redact-stack {
-    position: absolute; left: 17%; right: 13%; top: 42%; z-index: 4;
-    display: flex; flex-direction: column; gap: 10px;
+    position: absolute; left: 17%; right: 13%; top: 29%; z-index: 4;
+    display: flex; flex-direction: column; gap: 13px;
   }
-  .redact-stack div { height: 16px; background: rgba(8,5,14,.55); border-top: 1px solid rgba(201,184,214,.12); }
+  .redact-stack div { height: 19px; background: rgba(8,5,14,.72); border-top: 1px solid rgba(201,184,214,.18); }
   .redact-stack div:nth-child(1) { width: 58%; }
   .redact-stack div:nth-child(2) { width: 84%; }
   .redact-stack div:nth-child(3) { width: 66%; }
   .redact-stack div:nth-child(4) { width: 44%; }
 
   .subject-band { position: absolute; left: 72px; right: 72px; bottom: 130px; z-index: 5; }
-  .subj-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--violet-text); margin-bottom: 22px; }
+  .subj-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 27px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ffffff; margin-bottom: 22px; }
   .subj-name { font-family: 'Fraunces', serif; font-weight: 900; font-size: 88px; line-height: 1.02; color: #ffffff; }
   .subj-moniker { font-family: 'Fraunces', serif; font-weight: 600; font-style: italic; font-size: 38px; color: var(--violet-text); margin-top: 14px; margin-bottom: 34px; }
   .subj-stat { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.04em; color: #ffffff; background: var(--violet-hi); padding: 14px 24px; }
+
+  /* ---- No-photo fallback: no confirmed institutional photo -- hide photo/redaction layers, center the subject band ---- */
+  .slide.no-photo .hero-photo,
+  .slide.no-photo .hero-duo,
+  .slide.no-photo .hero-duo2,
+  .slide.no-photo .hero-top-scrim,
+  .slide.no-photo .redact-stack { display: none; }
+  .slide.no-photo .subject-band {
+    left: 96px; right: 96px; bottom: auto; top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+  }
 
   /* ============ SLIDE 2: THE PATTERN ============ */
   .pattern-title { position: absolute; top: 260px; left: 72px; right: 96px; font-family: 'Fraunces', serif; font-weight: 900; font-size: 56px; line-height: 1.08; color: #ffffff; text-transform: uppercase; }
@@ -153,11 +170,12 @@
   <div id="slide-render">
 
     <!-- SLIDE 1 -- THE SUBJECT: institutional-crop hero photo, duotone, redaction stack -->
-    <div class="slide {{S1_ACTIVE}}">
+    <div class="slide {{S1_ACTIVE}} {{NO_PHOTO_CLASS}}">
       <div class="hero-photo" style="background-image:url('{{HERO_IMAGE_URL}}')"></div>
       <div class="hero-duo"></div>
       <div class="hero-duo2"></div>
-      <div class="grain"></div>
+      <div class="hero-top-scrim"></div>
+      <div class="grain hero-grain"></div>
       <div class="redact-stack"><div></div><div></div><div></div><div></div></div>
       <div class="progress-rail">
         <div class="progress-seg filled"></div>
