@@ -8,9 +8,9 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --violet-hi: #6a3f86;
-    --violet-mid: #3d2650;
-    --violet-floor: #241530;
+    --violet-hi: #5a3373;
+    --violet-mid: #331f42;
+    --violet-floor: #1c1122;
     --ink: #f3ede4;
     --violet-text: #c9b8d6;
   }
@@ -52,6 +52,14 @@
   .badge .badge-rbar { width: 70px; height: 10px; background: #050308; border-top: 1px solid rgba(201,184,214,0.2); margin: 6px 0 6px auto; }
   .badge .badge-status { font-size: 16px; letter-spacing: 0.12em; color: var(--violet-text); font-weight: 700; }
 
+  /* ---- Shared: top-left pillar eyebrow, slides 1-3 only ---- */
+  .pillar-eyebrow {
+    position: absolute; top: 60px; left: 72px; z-index: 5;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 20px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--violet-text);
+  }
+
   /* ---- Shared: bottom-right ghost slide-numbering, ~4% opacity ---- */
   .ghost-num {
     position: absolute; bottom: 50px; right: 60px;
@@ -77,6 +85,7 @@
   .slide.system-failed .badge .badge-num,
   .slide.system-failed .badge .badge-status { color: #0a0a0a; }
   .slide.system-failed .badge .badge-rbar { background: #0a0a0a; border-top-color: rgba(10,10,10,.3); }
+  .slide.system-failed .pillar-eyebrow { color: #0a0a0a; }
 
   /* ============ SLIDE 1: THE SUBJECT ============ */
   .hero-photo {
@@ -86,12 +95,12 @@
   }
   .hero-duo {
     position: absolute; inset: 0;
-    background: linear-gradient(160deg, rgba(106,63,134,.65) 0%, rgba(58,34,78,.6) 45%, rgba(26,16,38,.9) 100%);
+    background: linear-gradient(160deg, rgba(90,51,115,.65) 0%, rgba(51,31,66,.6) 45%, rgba(28,17,34,.9) 100%);
     mix-blend-mode: multiply;
   }
   .hero-duo2 {
     position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(106,63,134,.3) 0%, transparent 35%, rgba(42,26,56,.6) 68%, var(--violet-floor) 100%);
+    background: linear-gradient(180deg, rgba(90,51,115,.3) 0%, transparent 35%, rgba(51,31,66,.6) 68%, var(--violet-floor) 100%);
   }
   .redact-stack {
     position: absolute; left: 17%; right: 13%; top: 42%; z-index: 4;
@@ -110,8 +119,8 @@
   .subj-stat { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.04em; color: #ffffff; background: var(--violet-hi); padding: 14px 24px; }
 
   /* ============ SLIDE 2: THE PATTERN ============ */
-  .pattern-title { position: absolute; top: 100px; left: 72px; font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 700; letter-spacing: 0.2em; color: var(--violet-text); text-transform: uppercase; }
-  .pattern-fields { position: absolute; top: 220px; left: 72px; right: 96px; display: flex; flex-direction: column; gap: 64px; }
+  .pattern-title { position: absolute; top: 260px; left: 72px; right: 96px; font-family: 'Fraunces', serif; font-weight: 900; font-size: 56px; line-height: 1.08; color: #ffffff; text-transform: uppercase; }
+  .pattern-fields { position: absolute; top: 460px; left: 72px; right: 96px; display: flex; flex-direction: column; gap: 52px; }
   .pattern-field .pf-label { font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 700; letter-spacing: 0.16em; color: var(--violet-text); opacity: 0.85; margin-bottom: 14px; }
   .pattern-field .pf-value { font-family: 'IBM Plex Sans', sans-serif; font-size: 38px; font-weight: 500; line-height: 1.4; color: var(--ink); }
 
@@ -128,7 +137,7 @@
   .close-rule { position: absolute; top: 500px; left: 50%; transform: translateX(-50%); width: 160px; height: 3px; background: var(--violet-hi); }
   .close-statement { position: absolute; top: 580px; left: 96px; right: 96px; text-align: center; }
   .close-statement p { font-family: 'Fraunces', serif; font-weight: 900; font-size: 44px; line-height: 1.3; color: #ffffff; margin-bottom: 10px; }
-  .close-cta { position: absolute; top: 780px; left: 0; right: 0; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 700; letter-spacing: 0.16em; color: var(--violet-text); }
+  .close-cta { position: absolute; bottom: 115px; left: 0; right: 0; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 700; letter-spacing: 0.16em; color: var(--violet-text); }
   .footer-row { position: absolute; bottom: 50px; left: 72px; right: 64px; display: flex; align-items: baseline; justify-content: space-between; }
   .footer-row .footer-tagline { position: static; text-align: left; }
   .platforms { font-family: 'IBM Plex Mono', monospace; font-size: 17px; font-weight: 500; letter-spacing: 0.06em; color: var(--violet-text); white-space: nowrap; }
@@ -162,6 +171,7 @@
         <div class="badge-status">{{BADGE_STATUS}}</div>
       </div>
       <div class="ghost-num">01</div>
+      <div class="pillar-eyebrow">MIND OF A KILLER</div>
       <div class="subject-band">
         <div class="subj-eyebrow">{{ACTIVE_YEARS_LOCATION}}</div>
         <div class="subj-name">{{SUBJECT_NAME}}</div>
@@ -185,6 +195,7 @@
         <div class="badge-status">{{BADGE_STATUS}}</div>
       </div>
       <div class="ghost-num">02</div>
+      <div class="pillar-eyebrow">MIND OF A KILLER</div>
       <div class="pattern-title">BEHAVIORAL PROFILE</div>
       <div class="pattern-fields">
         <div class="pattern-field">
@@ -218,6 +229,7 @@
         <div class="badge-status">{{BADGE_STATUS}}</div>
       </div>
       <div class="ghost-num">03</div>
+      <div class="pillar-eyebrow">MIND OF A KILLER</div>
       <div class="capture-title">{{SLIDE3_TITLE}}</div>
       <div class="capture-body">
         <p>{{CAPTURE_BODY_1}}</p>
